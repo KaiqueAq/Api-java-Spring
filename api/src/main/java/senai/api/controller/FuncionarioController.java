@@ -39,7 +39,7 @@ public class FuncionarioController {
     // PUT - Atualizar funcionário por ID
     @PutMapping("/{id}")
     public ResponseEntity<Map<String, Object>> atualizar(@PathVariable Long id, @Valid @RequestBody FuncionaroRequestDto dto) {
-        service.atualizarFuncionario(id, dto); 
+        service.atualizarFuncionario(id, dto);
         return ResponseEntity
                 .ok()
                 .body(Map.of("mensagem", "Funcionario atualizado com sucesso!"));

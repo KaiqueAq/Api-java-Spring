@@ -25,7 +25,7 @@ public class FuncionarioService {
 
     //    post
     public FuncionarioEntity salvaFuncionario(FuncionaroRequestDto dto) {
-        if (repository.findEmail(dto.getEmail()).isPresent())
+        if (repository.findByEmail(dto.getEmail()).isPresent())
             throw new IllegalArgumentException("Fucionario já existe!");
 
         FuncionarioEntity novoFuncionario = new FuncionarioEntity();
@@ -39,12 +39,21 @@ public class FuncionarioService {
     }
 
     //    put
-    public FuncionarioEntity atualizarFuncionario(Long id, @Valid FuncionaroRequestDto funcionario) {
-        if (!repository.existsById(id))
-            throw new IllegalArgumentException("Fucionario não encontrado!");
+    // put
+    public FuncionarioEntity atualizarFuncionario(Long id, @Valid FuncionaroRequestDto dto) {
+        FuncionarioEntity funcionarioExistente = repository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Funcionário não encontrado!"));
 
-        return repository.save(funcionario);
+        funcionarioExistente.setNome(dto.getNome());
+        funcionarioExistente.setEmail(dto.getEmail());
+        funcionarioExistente.setCpf(dto.getCpf());
+        funcionarioExistente.setSetor(dto.getSetor());
+        funcionarioExistente.setCargo(dto.getCargo());
+        funcionarioExistente.setEndereco(dto.getEndereco());
+
+        return repository.save(funcionarioExistente);
     }
+
 
     //    delete
     public void deleteFuncionario(Long id) {
